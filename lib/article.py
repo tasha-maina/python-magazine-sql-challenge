@@ -17,7 +17,22 @@ class Article:
         return self._content
 
     def __str__(self):
-        return self._title
+        return f"Article(title='{self._title}')"
+
+    def __eq__(self, other):
+        if not isinstance(other, Article):
+            return False
+        if self.id is not None and other.id is not None:
+            return self.id == other.id
+        return (
+            self.title == other.title
+            and getattr(self.author, "id", None) == getattr(other.author, "id", None)
+            and getattr(self.magazine, "id", None) == getattr(other.magazine, "id", None)
+        )
+
+    def __repr__(self):
+        author_name = getattr(self.author, "name", None)
+        return f"<Article title='{self._title}' author={author_name}>"
 
     def save(self):
         conn = get_connection()
